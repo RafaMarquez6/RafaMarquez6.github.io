@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adrenaline Skylines</title>
+  <title>Adrenaline Junkies</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0e0e2c; color: #e8e6f0; }
@@ -95,6 +95,14 @@
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; }
     .tag { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; color: #ffd23f; background: rgba(255,210,63,0.12); }
 
+    .trailer { width: 100%; border-radius: 12px; display: block; background: #000; margin-bottom: 20px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
+    .gallery figcaption { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; text-align: center; }
+    .split { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; }
+    .split img { width: 100%; border-radius: 12px; display: block; }
+
     .back { text-align: center; padding: 3rem 1rem; }
     .back a {
       display: inline-block; padding: 10px 22px; border-radius: 8px;
@@ -106,7 +114,8 @@
       nav { padding: 1rem 1.25rem; }
       .hero { padding: 3rem 1.25rem 2.5rem; }
       .pow { width: 90px; height: 90px; font-size: 20px; top: -1rem; }
-      .cards, .status { grid-template-columns: 1fr; }
+      .cards, .status, .gallery, .split { grid-template-columns: 1fr; }
+      .split img { max-width: 320px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -123,84 +132,104 @@
   <!-- ── HERO ── -->
   <div class="hero">
     <div class="hero-inner">
-      <div class="pow">POW!</div>
+      <div class="pow">SPLAT!</div>
       <div class="badge">In development · Solo project</div>
-      <h1>Adrenaline<br>Skylines</h1>
-      <p>A chaotic skydiving race game, like Mario Kart in free fall. Everyone drops toward the ground at once, diving and spreading to control their speed and slamming into rivals on the way down.</p>
-      <p>I'm designing, coding and drawing it myself in the Godot game engine, with the goal of releasing it on Steam someday.</p>
+      <h1>Adrenaline<br>Junkies</h1>
+      <p>A chaotic 3D skydiving race game, like Mario Kart in free fall. Up to four divers jump out of a cargo plane, punch and kick each other on the way down, and fight over one parachute too few. Land without one and you go SPLAT.</p>
+      <p>I design the game, paint the maps and model the character in Blender, and I build it in the Godot engine with help from Claude, an AI assistant. The goal is a Steam release. (It was called Adrenaline Skylines until November 2026.)</p>
       <div class="facts">
-        <div class="fact"><span>Engine</span><strong>Godot 4 (GDScript)</strong></div>
-        <div class="fact"><span>Art</span><strong>Hand-painted in Krita</strong></div>
-        <div class="fact"><span>Status</span><strong>Working 2D prototype, 3D started</strong></div>
+        <div class="fact"><span>Engine</span><strong>Godot 4.7 (GDScript)</strong></div>
+        <div class="fact"><span>Players</span><strong>1–4: CPUs, split screen, online</strong></div>
+        <div class="fact"><span>Status</span><strong>Playable 3D game, aiming for Steam</strong></div>
       </div>
     </div>
   </div>
 
-  <!-- ── THE IDEA (light) ── -->
-  <div class="light-section">
-    <div class="container">
-      <h2>The idea</h2>
-      <div class="bar"></div>
-      <p class="lead">Every player wants to hit the ground first, but <em>how</em> you fall matters just as much as how fast. Two design ideas make the end of every race chaotic:</p>
-      <div class="rule">
-        <h3>One parachute short</h3>
-        <p>Every race spawns one fewer parachute than there are players. Land without one and you automatically finish last, no matter how fast you were. (Designed, not built yet.)</p>
-      </div>
-      <div class="rule" style="background: #ff8a5b;">
-        <h3>The Ring of Fire</h3>
-        <p>A giant ring of fire marks the edge of the arena. It starts out of sight and closes in as everyone gets closer to the ground. (Designed, not built yet.)</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── MECHANICS (dark) ── -->
+  <!-- ── TRAILER + SHOTS ── -->
   <div class="dark-section">
     <div class="container">
-      <h2>What's working now</h2>
+      <h2>Coming soon</h2>
+      <div class="bar"></div>
+      <video class="trailer" controls preload="metadata" playsinline poster="aj-volcano.jpg">
+        <source src="aj-trailer.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+      <div class="gallery">
+        <figure><img src="aj-plane.jpg" alt="Divers sitting inside the cargo plane before the jump"><figcaption>Every match starts inside the cargo plane</figcaption></figure>
+        <figure><img src="aj-jump.jpg" alt="Divers jumping out over the volcano map"><figcaption>JUMP! Out over the volcano</figcaption></figure>
+        <figure><img src="aj-volcano.jpg" alt="A diver falling through lava bombs and smoke from the erupting volcano"><figcaption>Dodging eruptions on the way down</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── THE RULES (light) ── -->
+  <div class="light-section">
+    <div class="container">
+      <h2>The rules that make it chaos</h2>
+      <div class="bar"></div>
+      <div class="rule">
+        <h3>One parachute short</h3>
+        <p>Every match drops one fewer parachute than there are divers. Hit the ground without one and you SPLAT. Get knocked out and you drop your chute for someone else to grab.</p>
+      </div>
+      <div class="rule" style="background: #ff8a5b;">
+        <h3>Battle mode and the Ring of Fire</h3>
+        <p>In Battle mode, everyone falls at the same speed inside a ring of fire, so the only way to win is to fight.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FEATURES (dark) ── -->
+  <div class="dark-section">
+    <div class="container">
+      <h2>What's in the game</h2>
       <div class="bar"></div>
       <div class="cards">
         <div class="card">
-          <h4>Dive &amp; Spread</h4>
-          <p>Hold <kbd>Shift</kbd> to dive (shrink down and fall faster) or <kbd>Space</kbd> to spread out and slow down. Speeding up helps you catch up; slowing down helps you line up with rivals or dodge them.</p>
+          <h4>Dive, spread and steer</h4>
+          <p>Hold <kbd>Shift</kbd> to dive and fall faster, or <kbd>Space</kbd> to spread out and slow down. Steering is floaty on purpose, because you're falling through the air. Thick clouds slow you down.</p>
         </div>
         <div class="card">
-          <h4>Floaty steering</h4>
-          <p>Steering with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> uses velocity, acceleration and drag, so it feels slippery, like you're actually falling through the air.</p>
+          <h4>Punches and kicks</h4>
+          <p>Each diver has a dominant hand and leg. Attacks wind up like a lasso and snap, and every hit has its own reaction with sparks, smoke and camera shake.</p>
         </div>
         <div class="card">
-          <h4>Mid-air collisions</h4>
-          <p>Players only collide if they're at nearly the same altitude. Side-by-side hits knock both players apart, and diving into someone from above bounces them up or down the race.</p>
+          <h4>Power-ups and hazards</h4>
+          <p>Grab a jetpack to climb back up. Watch out for falling obstacles that crash into the ground, and for lava bombs fired at you from the volcano.</p>
         </div>
         <div class="card">
-          <h4>Comic hit effects</h4>
-          <p>Every hit flashes a comic-book "POW!" in a random color. It's drawn once in black and white and recolored in code, so one drawing gives endless color variations.</p>
+          <h4>CPU rivals</h4>
+          <p>Computer-controlled divers race and fight you on Easy, Normal or Hard.</p>
+        </div>
+        <div class="card">
+          <h4>Play with friends</h4>
+          <p>Two players can share one screen with split screen, and up to four can play online. Online play is free and finds games on your Wi-Fi by name, so nobody has to type an IP address. Xbox controllers work everywhere.</p>
+        </div>
+        <div class="card">
+          <h4>Four maps</h4>
+          <p>Day, Night, Volcano and Volcano by Night, picked at random each match. The volcano map is built from one of my paintings and erupts at the divers. Every match ends on a podium, and on the volcano maps the volcano explodes behind it.</p>
+        </div>
+        <div class="card">
+          <h4>The hangar</h4>
+          <p>Between matches you walk around a hangar: take missions from the General, change your color in the changing room, shop, play poker, hang out in the loft with friends, and jump on everything, even the planes' wings.</p>
+        </div>
+        <div class="card">
+          <h4>Levels, hats and Jump Bucks</h4>
+          <p>Matches give XP, trophies and Jump Bucks, the in-game money. Unlock hats like the Gold Crown, the Propeller Cap and the Viking Helmet, or buy them in the shop.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── FAKE 3D (light) ── -->
+  <!-- ── CHARACTER (light) ── -->
   <div class="light-section">
     <div class="container">
-      <h2>Faking 3D in a 2D game</h2>
+      <h2>The diver</h2>
       <div class="bar"></div>
-      <p class="lead">The first prototype is 2D, but it creates the feeling of falling toward the ground using only scaling tricks:</p>
-      <div class="cards">
-        <div class="card">
-          <h4>The ground rushes up</h4>
-          <p>The ground image grows as you fall. Growing it at a steady rate felt wrong, so I shaped a custom curve that starts slow and speeds up, which makes the fall look steady to the eye.</p>
-        </div>
-        <div class="card">
-          <h4>Rivals grow as they get close</h4>
-          <p>Other players' size depends on how far above or below you they are. A rival diving past you balloons in size, then fades out "behind the camera," and comes back into view if you slow down.</p>
-        </div>
-        <div class="card">
-          <h4>Fair hitboxes</h4>
-          <p>Hitboxes are kept separate from the visual size tricks, so collisions are fair for both players even when one looks much bigger on screen.</p>
-        </div>
-        <div class="card">
-          <h4>Layered character art</h4>
-          <p>The character is drawn as separate body parts (core, arms, legs) with different poses for spreading and diving. Separate layers mean future cosmetics are just a texture swap.</p>
+      <div class="split">
+        <img src="aj-character.jpg" alt="The diver character: a round-bellied figure with big eyes, modeled in Blender">
+        <div>
+          <p class="lead">I designed and modeled the diver myself in Blender, including the body, the head and eyes, and a 26-bone skeleton. My second version has shorter arms and a round belly.</p>
+          <p class="lead">Claude handled the technical prep, like attaching the body to my skeleton and setting up materials, always on a copy so my original stayed untouched. In the game, the limbs wobble like an inflatable tube man, and every diver wears white briefs. Yes, with a stain.</p>
         </div>
       </div>
     </div>
@@ -211,49 +240,45 @@
     <div class="container">
       <h2>Where it stands</h2>
       <div class="bar"></div>
-      <p class="lead">The 2D prototype proved the core mechanics work, so I've started rebuilding the game in real 3D for better-looking characters and environments. Real 3D cameras replace all of the faked-depth tricks, and the race logic and menus carry over.</p>
       <div class="status">
         <div class="done">
           <h3>Built</h3>
           <ul>
-            <li>Falling, dive &amp; spread, steering</li>
-            <li>Altitude-based collisions and knockback</li>
-            <li>"POW!" hit effects</li>
-            <li>Home menu and beach-themed results screen</li>
-            <li>Hand-painted ground, beach and character art</li>
-            <li>First 3D prototype (falling player, ground, overhead camera)</li>
+            <li>3D racing with dive, spread and steering</li>
+            <li>Parachutes (one short) and Battle mode with the Ring of Fire</li>
+            <li>Punches, kicks, power-ups and obstacles</li>
+            <li>CPU rivals, split screen and free online play</li>
+            <li>Four maps, the plane intro and the podium ending</li>
+            <li>The hangar, levels, hats and Jump Bucks</li>
           </ul>
         </div>
         <div class="todo">
           <h3>Coming next</h3>
           <ul>
-            <li>3D character modeled and animated in Blender</li>
-            <li>Parachutes and the one-short rule</li>
-            <li>Mario Kart-style power-ups</li>
-            <li>The shrinking Ring of Fire</li>
-            <li>AI opponents</li>
-            <li>Online multiplayer and couch co-op</li>
+            <li>A Steam store page and release</li>
+            <li>Friends and usernames through Steam</li>
+            <li>Buying Jump Bucks through Steam</li>
           </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── DEV JOURNEY (dark) ── -->
+  <!-- ── HOW IT STARTED (dark) ── -->
   <div class="dark-section">
     <div class="container">
-      <h2>Things I learned the hard way</h2>
+      <h2>How it started</h2>
       <div class="bar"></div>
-      <p class="lead">I built the game one mechanic at a time and kept a dev log the whole way. A few of the bugs I solved:</p>
+      <p class="lead">The game began as a 2D prototype with hand-painted art from Krita. With no real 3D, I faked depth using size alone: the ground grew as you fell, and rivals ballooned as they got close. Once the 2D version proved the mechanics were fun, I rebuilt everything in real 3D. I kept a dev log the whole way. A few things I learned:</p>
       <ul class="bugs">
-        <li><strong>Players phasing through each other.</strong> Godot only reports a collision when two hitboxes first touch. If players were already overlapping before their altitudes lined up, they slipped right through. I fixed it by tracking overlaps and checking altitude every frame.</li>
-        <li><strong>Players getting stuck inside each other.</strong> Allowing only one hit per overlap let players sit inside each other's hitbox. I replaced it with a short cooldown for each player.</li>
+        <li><strong>Prove one thing at a time.</strong> I started with a single falling body, then added a shared world, then more players, then collisions, so I always knew which new piece broke something.</li>
+        <li><strong>Players phasing through each other.</strong> Godot only reports a collision when two hitboxes first touch. If players already overlapped before their altitudes lined up, they slipped right through. Checking every frame fixed it.</li>
         <li><strong>Muddy knockback.</strong> Pushing players sideways and vertically at the same time felt messy, so I split collisions into two separate types based on altitude.</li>
-        <li><strong>Invisible white pixels.</strong> Krita was baking a white background into exported art. Removing all white would have also erased the character's white underwear, so I only cleared the transparency in from the edges.</li>
-        <li><strong>Choosing an engine.</strong> I compared Unreal Engine 5 with Godot and stayed with Godot. I already knew it well, it's faster to iterate in, it charges no royalties, and a cartoony game doesn't need Unreal's realistic graphics.</li>
+        <li><strong>Choosing an engine.</strong> I compared Unreal Engine 5 with Godot and stayed with Godot. I already knew it, it's faster to work in, it charges no royalties, and a cartoony game doesn't need Unreal's realistic graphics.</li>
+        <li><strong>Free first.</strong> Online play uses Godot's built-in networking instead of paid servers, and the only cost I'm planning for is Steam's $100 fee to publish.</li>
       </ul>
       <div class="tags">
-        <span class="tag">Godot 4</span><span class="tag">GDScript</span><span class="tag">Game design</span><span class="tag">Krita</span><span class="tag">Blender (learning)</span><span class="tag">Physics &amp; collisions</span>
+        <span class="tag">Godot 4</span><span class="tag">GDScript</span><span class="tag">Blender</span><span class="tag">Krita</span><span class="tag">Game design</span><span class="tag">Online multiplayer</span><span class="tag">3D modeling</span>
       </div>
     </div>
   </div>

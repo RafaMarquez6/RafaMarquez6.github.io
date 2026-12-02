@@ -75,6 +75,11 @@
     .cta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(26,26,74,0.1); text-align: center; }
     .cta p { font-size: 16px; margin-bottom: 0.5rem; }
 
+    .cards + .sub-head { margin-top: 2.5rem; }
+    .promo { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: center; }
+    .promo video { width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; display: block; }
+    .promo-text { font-size: 15px; line-height: 1.7; margin-bottom: 0.75rem; max-width: 560px; }
+
     .back { text-align: center; padding: 3rem 1rem; }
     .back a {
       display: inline-block; padding: 10px 22px; border-radius: 8px;
@@ -86,7 +91,8 @@
       nav { padding: 1rem 1.25rem; }
       .intro { padding: 2.5rem 1.25rem 2rem; }
       .shots { grid-template-columns: 1fr; padding: 0 1.25rem 2.5rem; }
-      .cards { grid-template-columns: 1fr; }
+      .cards, .promo { grid-template-columns: 1fr; }
+      .promo video { max-width: 280px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -102,15 +108,15 @@
 
   <!-- ── INTRO ── -->
   <div class="intro">
-    <div class="label">Web game · Live</div>
+    <div class="label">Web game · Live beta</div>
     <h1>Segue</h1>
     <p>Segue is a daily music game I designed, like Wordle but for playlists. Every day you get a start song and an end song that sound nothing alike. Your job is to build a playlist that blends smoothly from one to the other.</p>
-    <p>I built it with help from Claude, an AI assistant. It started as a prototype and is now a live website with accounts, a daily leaderboard, almost 70,000 songs and a paid Premium tier.</p>
+    <p>I built it with help from Claude, an AI assistant. It started as a prototype and is now a live website with over 72,000 songs, two daily puzzles, accounts, leaderboards and a paid Premium tier.</p>
     <a class="play-btn" href="https://seguedaily.com" target="_blank" rel="noopener">Play it at seguedaily.com →</a>
     <div class="facts">
       <div class="fact"><span>Type</span><strong>Daily web game</strong></div>
-      <div class="fact"><span>Songs on the map</span><strong>69,794</strong></div>
-      <div class="fact"><span>Status</span><strong>Live at seguedaily.com</strong></div>
+      <div class="fact"><span>Songs on the map</span><strong>72,350</strong></div>
+      <div class="fact"><span>Status</span><strong>Live beta at seguedaily.com</strong></div>
     </div>
   </div>
 
@@ -135,42 +141,74 @@
       <h3 class="sub-head">How to play</h3>
       <ol class="steps">
         <li><strong>Get today's pair.</strong> Everyone gets the same start and end song each day. The pair stays hidden until you start the clock.</li>
-        <li><strong>Build the bridge.</strong> You have 3 minutes to add 3 to 8 songs in between. Picks are final, and you get one run per day.</li>
-        <li><strong>Small steps score big.</strong> Each song is a dot on the sound map. Each transition scores up to 100 points depending on how close the two songs are, and going the wrong way costs 25.</li>
-        <li><strong>Spin the records.</strong> Every transition drops a little vinyl record colored by how smooth it was. Your row of records is what you share with friends.</li>
-        <li><strong>Or gamble on a Hard Cut.</strong> Make every step a huge jump that still lands closer to the end, and you can score up to 750. One smooth step ruins it.</li>
+        <li><strong>Build the bridge.</strong> You have 3 minutes to add 3 to 8 songs in between. Press ▶ on any song to hear a 30-second clip.</li>
+        <li><strong>Small steps score big.</strong> Each song is a dot on the sound map. Each transition scores up to 100 points depending on how close the two songs are. Steps heading toward the end song earn a bonus, going the wrong way costs points, and finishing early adds a time bonus.</li>
+        <li><strong>Watch for surprises.</strong> A black hole can appear on the map and block your path, or the end song can suddenly change. Every player gets the same surprise, so the board stays fair.</li>
+        <li><strong>Spin the records.</strong> Every transition drops a little vinyl record colored by how smooth it was. Your row of records is what you share with friends. Or gamble on a <em>Hard Cut</em>: make every step a huge jump that still lands closer to the end, for up to 750 points.</li>
       </ol>
+
+      <h3 class="sub-head">Ways to play</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>The Daily</h4>
+          <p>One map puzzle per day for everyone, with its own leaderboard. No song repeats in a daily within 6 months.</p>
+        </div>
+        <div class="card">
+          <h4>Blind Mix</h4>
+          <p>A second daily with no map. Each step tells you the genre the next song needs, and an off-genre pick scores zero for that step.</p>
+        </div>
+        <div class="card">
+          <h4>Infinite (Premium)</h4>
+          <p>Unlimited new pairs, including <em>Just Relax</em>, a chill mode with its own Biggest Chillers board.</p>
+        </div>
+        <div class="card">
+          <h4>Past Dailies (Premium)</h4>
+          <p>A calendar of every daily so far. Missed one? Go back and play it.</p>
+        </div>
+      </div>
 
       <h3 class="sub-head">What I built</h3>
       <div class="cards">
         <div class="card">
           <h4>The sound map and the DJ</h4>
-          <p>Every song sits on a two-axis map: guitars to synths, and gentle to heavy. A little DJ character in Segue pink hops along your route as you add songs.</p>
+          <p>Every song sits on a two-axis map, guitars to synths and gentle to heavy, with regions from Metal to Jazz, Reggae and Pop &amp; Latin. A little DJ in Segue pink hops along your route, and players can dress theirs up.</p>
         </div>
         <div class="card">
-          <h4>A 69,794-song catalog</h4>
-          <p>Python scripts collected songs from Billboard charts and music databases. Claude placed about 69,600 of them on the map in one batch run for about $1.50, then re-checked the 22,000 most questionable placements.</p>
+          <h4>A 72,350-song catalog</h4>
+          <p>Python scripts collected songs from Billboard charts and music databases, and Claude placed them on the map ahead of time, so the game itself runs fast with no AI. Players can request missing songs, and new ones are added every week.</p>
         </div>
         <div class="card">
-          <h4>Accounts and leaderboard</h4>
-          <p>Players sign in with a password or a 6-digit emailed code, pick a DJ name, earn holiday badges and compete on the daily board, all stored in a Supabase database.</p>
+          <h4>Accounts and leaderboards</h4>
+          <p>Players sign in with a password or an emailed code, pick a DJ name, earn badges and streaks, and compete on the daily boards, all stored in a Supabase database. The database is backed up every week.</p>
         </div>
         <div class="card">
           <h4>Premium for $3</h4>
-          <p>A one-time $3 Stripe payment unlocks <em>Infinite</em> mode, with unlimited new pairs, and lets you customize your DJ's body, color, headphones, hat and shades.</p>
+          <p>A one-time $3 Stripe payment unlocks Infinite, Past Dailies and DJ customization. Buyers get a confirmation email, and promo codes can unlock it for free.</p>
         </div>
         <div class="card">
           <h4>Players can challenge scores</h4>
           <p>If a transition's score seems wrong, players flag it and say why. Every night, an automated job has Claude review the challenges and move misplaced songs.</p>
         </div>
         <div class="card">
-          <h4>Hosting and email</h4>
-          <p>The site runs on Cloudflare at its own domain, seguedaily.com, and sends sign-in emails from its own address through Resend.</p>
+          <h4>Works like an app</h4>
+          <p>Segue can be added to a phone's home screen like an app. Search forgives typos, and error reports from real players come straight to my admin page so I can fix bugs fast.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-head">Marketing it</h3>
+      <div class="promo">
+        <video controls preload="none" playsinline poster="segue-ad-poster.jpg">
+          <source src="segue-ad.mp4" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+        <div>
+          <p class="promo-text">To get players, I made short vertical ads for TikTok and Instagram Reels. This one goes from The Beatles to Travis Scott in 5 songs, with Auto-play on so every pick plays as it's added. Its sound is all Segue's own sound effects over an original beat.</p>
+          <p class="promo-text">I've also made cartoon skits, like an alien who wants the best Segue score and an elevator ride that goes from elevator music to metal in 5 floors. A script draws each one frame by frame, with its own sound.</p>
         </div>
       </div>
 
       <div class="tags">
-        <span class="tag">HTML / CSS / JavaScript</span><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Stripe</span><span class="tag">Cloudflare</span><span class="tag">GitHub Actions</span><span class="tag">Claude API</span><span class="tag">Game design</span>
+        <span class="tag">HTML / CSS / JavaScript</span><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Stripe</span><span class="tag">Cloudflare</span><span class="tag">GitHub Actions</span><span class="tag">Claude API</span><span class="tag">Game design</span><span class="tag">Marketing</span>
       </div>
 
       <div class="cta">
